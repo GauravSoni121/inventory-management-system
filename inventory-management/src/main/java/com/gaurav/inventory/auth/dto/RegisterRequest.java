@@ -1,0 +1,13 @@
+package com.gaurav.inventory.auth.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import com.gaurav.inventory.auth.entity.Role;
+
+public record RegisterRequest(
+    @NotBlank String username,
+    @NotBlank @Size (min = 8) String password,
+    @NotNull Role role
+) {
+}
